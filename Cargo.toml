@@ -15,12 +15,27 @@ path = "src/main.rs"
 # match. Only the stdlib feature is needed (str.*/collections.* caps).
 crush-lang-sdk = { version = "=0.8.0", default-features = false, features = ["stdlib"] }
 arniko-crush = "=0.3.2"
-noonoo-winit = { path = "/home/hatch/workspace/noonoo/integrations/noonoo-winit", version = "0.21.0" }
-noonoo-engine = { path = "/home/hatch/workspace/noonoo/crates/noonoo-engine", version = "0.21.0" }
-noonoo-dom = { path = "/home/hatch/workspace/noonoo/crates/noonoo-dom", version = "0.21.0" }
-noonoo-shell = { path = "/home/hatch/workspace/noonoo/crates/noonoo-shell", version = "0.21.0" }
-noonoo-events = { path = "/home/hatch/workspace/noonoo/crates/noonoo-events", version = "0.21.0" }
-noonoo-geometry = { path = "/home/hatch/workspace/noonoo/crates/noonoo-geometry", version = "0.21.0" }
-noonoo-layout = { path = "/home/hatch/workspace/noonoo/crates/noonoo-layout", version = "0.21.0" }
+# Noonoo comes from crates.io (0.21.0). To build against the local checkout
+# instead (unreleased noonoo changes), uncomment the [patch.crates-io]
+# section at the bottom of this file.
+# noonoo-winit = "0.21.0"
+# noonoo-engine = "0.21.0"
+# noonoo-dom = "0.21.0"
+# noonoo-shell = "0.21.0"
+# noonoo-events = "0.21.0"
+# noonoo-geometry = "0.21.0"
+# noonoo-layout = "0.21.0"
 # Must match the winit noonoo-winit pins: its View API takes these types.
 winit = "=0.31.0-beta.2"
+
+# Override: build against the local noonoo checkout instead of crates.io.
+# Uncomment when hacking on noonoo itself; normally leave commented so the
+# dock builds anywhere from crates.io alone.
+# [patch.crates-io]
+# noonoo-winit = { path = "/home/hatch/workspace/noonoo/integrations/noonoo-winit" }
+# noonoo-engine = { path = "/home/hatch/workspace/noonoo/crates/noonoo-engine" }
+# noonoo-dom = { path = "/home/hatch/workspace/noonoo/crates/noonoo-dom" }
+# noonoo-shell = { path = "/home/hatch/workspace/noonoo/crates/noonoo-shell" }
+# noonoo-events = { path = "/home/hatch/workspace/noonoo/crates/noonoo-events" }
+# noonoo-geometry = { path = "/home/hatch/workspace/noonoo/crates/noonoo-geometry" }
+# noonoo-layout = { path = "/home/hatch/workspace/noonoo/crates/noonoo-layout" }
