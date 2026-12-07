@@ -1,0 +1,26 @@
+[package]
+name = "dock"
+version = "0.1.0"
+edition = "2021"
+description = "A Plank-like launcher bar, built on Crush"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "dock-host"
+path = "src/main.rs"
+
+[dependencies]
+# Pinned to 0.8.0 to match arniko-crush 0.3.2 (which pins crush-lang-sdk
+# 0.8.0 with default-features off). Do NOT use 0.13.0 here: the types must
+# match. Only the stdlib feature is needed (str.*/collections.* caps).
+crush-lang-sdk = { version = "=0.8.0", default-features = false, features = ["stdlib"] }
+arniko-crush = "=0.3.2"
+noonoo-winit = { path = "/home/hatch/workspace/noonoo/integrations/noonoo-winit", version = "0.21.0" }
+noonoo-engine = { path = "/home/hatch/workspace/noonoo/crates/noonoo-engine", version = "0.21.0" }
+noonoo-dom = { path = "/home/hatch/workspace/noonoo/crates/noonoo-dom", version = "0.21.0" }
+noonoo-shell = { path = "/home/hatch/workspace/noonoo/crates/noonoo-shell", version = "0.21.0" }
+noonoo-events = { path = "/home/hatch/workspace/noonoo/crates/noonoo-events", version = "0.21.0" }
+noonoo-geometry = { path = "/home/hatch/workspace/noonoo/crates/noonoo-geometry", version = "0.21.0" }
+noonoo-layout = { path = "/home/hatch/workspace/noonoo/crates/noonoo-layout", version = "0.21.0" }
+# Must match the winit noonoo-winit pins: its View API takes these types.
+winit = "=0.31.0-beta.2"

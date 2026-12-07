@@ -1,0 +1,71 @@
+# dock.crush — build the launcher bar.
+#
+# The host points the fs sandbox at the apps dir and passes "." as the
+# directory argument: the sandbox forbids absolute paths, so "." IS the
+# apps dir. sys.args()[0] names it for diagnostics only.
+#
+# Returns {"html": <dock HTML>, "apps": {id -> argv}} where id is the
+# .desktop file name and argv is the Exec split into words with %-field
+# codes (e.g. %u, %f) dropped. Files without a Name or an Exec are
+# skipped. Only the [Desktop Entry] section is read.
+
+fn parse_exec(exec) {
+    let words = str.split(exec, " ")
+    let argv = []
+    for w in words {
+        if w != "" {
+            if str.starts_with(w, "%") == 0 {
+                argv = argv + [w]
+            }
+        }
+    }
+    return argv
+}
+
+fn read_app(name) {
+    let text = fs.read(name)
+    let lines = str.split(text, "\n")
+    let section = "[Desktop Entry]"
+    let app_name = ""
+    let exec = ""
+    for line in lines {
+        let l = str.trim(line)
+        if str.starts_with(l, "[") {
+            section = l
+        } else {
+            if section == "[Desktop Entry]" {
+                if str.starts_with(l, "Name=") {
+                    app_name = str.substring(l, 5, len(l))
+                }
+                if str.starts_with(l, "Exec=") {
+                    exec = str.substring(l, 5, len(l))
+                }
+            }
+        }
+    }
+    return {"name": app_name, "exec": exec}
+}
+
+fn main() {
+    let args = sys.args()
+    let dir = args[0]
+    let names = fs.list(dir)
+    let apps = {}
+    let items = ""
+    for name in names {
+        if str.ends_with(name, ".desktop") {
+            let app = read_app(name)
+            if app["name"] != "" {
+                if app["exec"] != "" {
+                    let argv = parse_exec(app["exec"])
+                    apps[name] = argv
+                    let btn = arniko.button(app["name"])
+                    items = items + '<div class="dock-item" data-app="' + name + '">' + btn + '</div>'
+                }
+            }
+        }
+    }
+    let styles = arniko.styles()
+    let html = '<!doctype html><html><head><style>' + styles + ' .dock{display:flex;gap:8px;padding:8px;background:#1e1e1e} .dock-item{flex:none}</style></head><body><div class="dock">' + items + '</div></body></html>'
+    return {"html": html, "apps": apps}
+}

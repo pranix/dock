@@ -1,0 +1,3 @@
+not a desktop file
+Name=NotAnApp
+Exec=/bin/false
