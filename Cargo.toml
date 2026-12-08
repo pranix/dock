@@ -18,13 +18,13 @@ arniko-crush = "=0.3.2"
 # Noonoo comes from crates.io (0.21.0). To build against the local checkout
 # instead (unreleased noonoo changes), uncomment the [patch.crates-io]
 # section at the bottom of this file.
-# noonoo-winit = "0.21.0"
-# noonoo-engine = "0.21.0"
-# noonoo-dom = "0.21.0"
-# noonoo-shell = "0.21.0"
-# noonoo-events = "0.21.0"
-# noonoo-geometry = "0.21.0"
-# noonoo-layout = "0.21.0"
+noonoo-winit = "0.21.0"
+noonoo-engine = "0.21.0"
+noonoo-dom = "0.21.0"
+noonoo-shell = "0.21.0"
+noonoo-events = "0.21.0"
+noonoo-geometry = "0.21.0"
+noonoo-layout = "0.21.0"
 # Must match the winit noonoo-winit pins: its View API takes these types.
 winit = "=0.31.0-beta.2"
 
